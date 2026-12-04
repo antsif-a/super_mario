@@ -1,5 +1,7 @@
 target_sources(${PROJECT_NAME}
 	PRIVATE
+		console_bomb.cpp
+		console_bombing_flyable_enemy.cpp
 		console_box.cpp
 		console_enemy.cpp
 		console_flyable_enemy.cpp

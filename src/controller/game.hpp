@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "bombing.hpp"
 #include "collisionable.hpp"
 #include "map_movable.hpp"
 #include "mario.hpp"
@@ -15,6 +16,7 @@
 namespace biv {
 	class Game {
 		private:
+			std::vector<Bombing*> bombing_objs;
 			std::vector<MapMovable*> map_movable_objs;
 			std::vector<Rect*> static_objs;
 			std::vector<Collisionable*> collisionable_objs;
@@ -28,6 +30,7 @@ namespace biv {
 		public:
 			Game();
 			
+			void add_bombing(Bombing*);
 			void add_collisionable(Collisionable*);
 			void add_map_movable(MapMovable*);
 			void add_mario(Mario*);
@@ -38,6 +41,8 @@ namespace biv {
 			void check_mario_collision();
 			bool check_static_collisions(Collisionable* obj) const noexcept;
 			void check_vertically_static_collisions() noexcept;
+			
+			void drop_bombs();
 			
 			void finish() noexcept;
 			

@@ -1,5 +1,6 @@
 target_sources(${PROJECT_NAME}
 	PRIVATE
+		bombing.cpp
 		collisionable.cpp
 		game_map.cpp
 		movable.cpp
@@ -11,3 +12,5 @@ target_sources(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME} PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}"
 )
+
+add_subdirectory(os_api)

@@ -49,6 +49,7 @@ void FirstLevel::init_data() {
 	ui_factory->create_enemy({160, 5}, 3, 2);
 	
 	ui_factory->create_flyable_enemy({34, 7}, 3, 2, 52, 2);
-	ui_factory->create_flyable_enemy({105, 6}, 3, 2, 118, 3);
+	// Бомбардировщик над кораблём: сбрасывает бомбу раз в 40 кадров.
+	ui_factory->create_bombing_flyable_enemy({105, 6}, 3, 2, 118, 3, 40);
 	ui_factory->create_flyable_enemy({155, 5}, 3, 2, 185, 2);
 }

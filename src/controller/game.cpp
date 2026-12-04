@@ -6,6 +6,10 @@ using biv::Game;
 
 Game::Game() {}
 
+void Game::add_bombing(Bombing* obj) {
+	bombing_objs.push_back(obj);
+}
+
 void Game::add_collisionable(Collisionable* obj) {
 	collisionable_objs.push_back(obj);
 }
@@ -78,6 +82,14 @@ void Game::check_vertically_static_collisions() noexcept {
 	}
 }
 
+// Бомбы создаются только здесь: фабрика добавляет их в другие контейнеры,
+// а не в тот, который сейчас перебирается.
+void Game::drop_bombs() {
+	for (Bombing* obj: bombing_objs) {
+		obj->bomb();
+	}
+}
+
 void Game::finish() noexcept {
 	is_finished_ = true;
 }
@@ -131,6 +143,7 @@ void Game::remove_movable(Movable* obj) {
 }
 
 void Game::remove_objs() {
+	bombing_objs.clear();
 	collisionable_objs.clear();
 	map_movable_objs.clear();
 	movable_objs.clear();

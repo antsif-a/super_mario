@@ -1,5 +1,7 @@
 target_sources(${PROJECT_NAME}
 	PRIVATE
+		bomb.cpp
+		bombing_flyable_enemy.cpp
 		full_box.cpp
 		flyable_enemy.cpp
 		jumpable_enemy.cpp

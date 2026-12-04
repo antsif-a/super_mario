@@ -20,7 +20,7 @@
 */
 #include <thread>
 
-#include "console_ui_factory.hpp"
+#include "app.hpp"
 #include "first_level.hpp"
 #include "game.hpp"
 #include "game_level.hpp"
@@ -30,46 +30,44 @@
 #include "os_control_settings.hpp"
 #include "ui_factory.hpp"
 
-#ifdef WINDOWS_CONSOLE
-	#include "windows_control_settings.hpp"
-	#include "windows_keyboard.hpp"
+#ifdef QT_UI
+	#include "qt/qt_app.hpp"
+#elif defined(WINDOWS_CONSOLE)
+	#include "windows/windows_console_app.hpp"
 #elif defined(LINUX_CONSOLE)
-	#include "linux_control_settings.hpp"
-	#include "linux_keyboard.hpp"
-	#include "ncurses.h"
+	#include "console/linux_console_app.hpp"
 #endif
 
-int main() {
+int main(int argc, char* argv[]) {
 	// 1. Установка параметров игры
 	using namespace std::chrono_literals;
 	
 	const int map_height = 30;
-	const int map_weight = 200;
-	auto frame_delay = std::chrono::milliseconds(0);
-	
-	biv::OSControlSettings* control_settings = nullptr;
-	biv::KeyBoard* keyboard = nullptr;
-	#ifdef WINDOWS_CONSOLE
-		control_settings = new biv::WindowsControlSettings();
-		keyboard = new biv::WindowsKeyBoard();
-		frame_delay = std::chrono::milliseconds(10);
+	const int map_width = 200;
+	biv::Game game;
+
+	#ifdef QT_UI
+		biv::App* app = new biv::QtApp(game, argc, argv);
+	#elif defined(WINDOWS_CONSOLE)
+		biv::App* app = new biv::WindowsConsoleApp(game);
 	#elif defined(LINUX_CONSOLE)
-		control_settings = new biv::LinuxControlSettings(map_height, map_weight);
-		keyboard = new biv::LinuxKeyboard();
-		frame_delay = std::chrono::milliseconds(50);
+		biv::App* app = new biv::LinuxConsoleApp(game, map_height, map_width);
 	#endif
-	
+
+	biv::OSControlSettings* control_settings = app->get_control_settings();
+	biv::KeyBoard* keyboard = app->get_keyboard();
+	const auto frame_delay = app->get_frame_delay();
 	control_settings->init();
 	keyboard->on();
 	
-	biv::Game game;
-	biv::UIFactory* ui_factory = new biv::ConsoleUIFactory(&game);
-	biv::GameMap* game_map = ui_factory->get_game_map(map_height, map_weight);
+	biv::UIFactory* ui_factory = app->get_ui_factory();
+	biv::GameMap* game_map = ui_factory->get_game_map(map_height, map_width);
 	biv::GameLevel* game_level = new biv::FirstLevel(ui_factory);
 	biv::Mario* mario = ui_factory->get_mario();
 	
 	biv::UserInput user_input;
 	do {
+		const auto frame_start = std::chrono::steady_clock::now();
 		// 2. Получение пользовательского ввода	
 		user_input = keyboard->get_user_input();
 		switch (user_input) {
@@ -96,12 +94,14 @@ int main() {
 		}
 		
 		// 3. Обновление внутреннего состояния игры
+		game.drop_bombs();
 		game.move_objs_horizontally();
 		game.check_horizontally_static_collisions();
 		
 		game.move_objs_vertically();
 		game.check_mario_collision();
 		game.check_vertically_static_collisions();
+		ui_factory->remove_exploded_bombs();
 		
 		if (
 			game_map->is_below_map(mario->get_top())
@@ -131,11 +131,12 @@ int main() {
 		game_map->refresh();
 		control_settings->set_cursor_start_position();
 		game_map->show();
-		std::this_thread::sleep_for(frame_delay);
+		std::this_thread::sleep_until(frame_start + frame_delay);
 	} while (
 		/* 5. Проверка того, не окончена ли игра */ 
 		!game.is_finished()
 	);
 	
 	// 6. Завершение
+	delete app;
 }

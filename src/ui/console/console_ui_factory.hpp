@@ -1,5 +1,7 @@
 #pragma once
 
+#include "console_bomb.hpp"
+#include "console_bombing_flyable_enemy.hpp"
 #include "console_box.hpp"
 #include "console_enemy.hpp"
 #include "console_flyable_enemy.hpp"
@@ -24,12 +26,22 @@ namespace biv {
 			std::vector<ConsoleEnemy*> enemies;
 			std::vector<ConsoleFlyableEnemy*> flyable_enemies;
 			std::vector<ConsoleJumpableEnemy*> jumpable_enemies;
+			std::vector<ConsoleBombingFlyableEnemy*> bombing_flyable_enemies;
+			std::vector<ConsoleBomb*> bombs;
 			std::vector<ConsoleMoney*> moneys;
 
 		public:
 			ConsoleUIFactory(Game* game);
 			
 			void clear_data() override;
+			void create_bomb(
+				const Coord& top_left, const int width, const int height
+			) override;
+			void create_bombing_flyable_enemy(
+				const Coord& top_left, const int width, const int height,
+				const int right_bound, const int amplitude,
+				const int bomb_period
+			) override;
 			void create_box(
 				const Coord& top_left, const int width, const int height
 			) override;
@@ -61,5 +73,6 @@ namespace biv {
 			) override;
 			GameMap* get_game_map(const int height, const int width) override;
 			Mario* get_mario() override;
+			void remove_exploded_bombs() override;
 	};
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "mario.png",
+    "source": "https://www.mariowiki.com/File:SMB_Super_Mario_Sprite.png",
+    "original": "https://www.mariowiki.com/images/c/cf/SMB_Super_Mario_Sprite.png?90277"
+  },
+  {
+    "asset": "enemy.png",
+    "source": "https://www.mariowiki.com/File:Goomba_SMB.png",
+    "original": "https://www.mariowiki.com/images/c/c6/Goomba_SMB.png?59426"
+  },
+  {
+    "asset": "flyer.png",
+    "source": "https://www.mariowiki.com/File:SMB_Sprite_Koopa_Paratroopa_%28Green%29.png",
+    "original": "https://www.mariowiki.com/images/2/2c/SMB_Sprite_Koopa_Paratroopa_%28Green%29.png?6c4e0"
+  },
+  {
+    "asset": "jumper.png",
+    "source": "https://www.mariowiki.com/File:SMB_Sprite_Koopa_Paratroopa_%28Red%29.png",
+    "original": "https://www.mariowiki.com/images/a/a8/SMB_Sprite_Koopa_Paratroopa_%28Red%29.png?7b6a6"
+  },
+  {
+    "asset": "bomber.png",
+    "source": "https://www.mariowiki.com/File:SMB_Lakitu_Sprite.png",
+    "original": "https://www.mariowiki.com/images/b/b8/SMB_Lakitu_Sprite.png?4b590"
+  },
+  {
+    "asset": "bomb.png",
+    "source": "https://www.mariowiki.com/File:SMB_Sprite_Spiny_Egg.png",
+    "original": "https://www.mariowiki.com/images/1/18/SMB_Sprite_Spiny_Egg.png?29428"
+  },
+  {
+    "asset": "coin.png",
+    "source": "https://www.mariowiki.com/File:SMB_Sprite_Coin.png",
+    "original": "https://www.mariowiki.com/images/a/ab/SMB_Sprite_Coin.png?9c833"
+  },
+  {
+    "asset": "question.png",
+    "source": "https://www.mariowiki.com/File:SMB_Qblock.png",
+    "original": "https://www.mariowiki.com/images/4/43/SMB_Qblock.png?9d170"
+  },
+  {
+    "asset": "brick.png",
+    "source": "https://www.mariowiki.com/File:SMB_Brick_Block_Sprite.png",
+    "original": "https://www.mariowiki.com/images/7/7e/SMB_Brick_Block_Sprite.png?81784"
+  },
+  {
+    "asset": "ground.png",
+    "source": "https://www.mariowiki.com/File:SMB_Ground.png",
+    "original": "https://www.mariowiki.com/images/6/6a/SMB_Ground.png?69a56"
+  },
+  {
+    "asset": "platform.png",
+    "source": "https://www.mariowiki.com/File:SMBPlatform.png",
+    "original": "https://www.mariowiki.com/images/5/55/SMBPlatform.png?c8762"
+  },
+  {
+    "asset": "used.png",
+    "source": "https://www.mariowiki.com/File:SMB1_Empty_Block.png",
+    "original": "https://www.mariowiki.com/images/4/47/SMB1_Empty_Block.png?88d1e"
+  }
+]

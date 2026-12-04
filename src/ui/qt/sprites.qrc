@@ -1,0 +1,16 @@
+<RCC>
+  <qresource prefix="/sprites">
+    <file alias="mario.png">sprites/mario.png</file>
+    <file alias="enemy.png">sprites/enemy.png</file>
+    <file alias="flyer.png">sprites/flyer.png</file>
+    <file alias="jumper.png">sprites/jumper.png</file>
+    <file alias="bomb.png">sprites/bomb.png</file>
+    <file alias="coin.png">sprites/coin.png</file>
+    <file alias="question.png">sprites/question.png</file>
+    <file alias="brick.png">sprites/brick.png</file>
+    <file alias="ground.png">sprites/ground.png</file>
+    <file alias="platform.png">sprites/platform.png</file>
+    <file alias="used.png">sprites/used.png</file>
+    <file alias="bomber.png">sprites/bomber.png</file>
+  </qresource>
+</RCC>

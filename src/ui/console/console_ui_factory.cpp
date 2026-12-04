@@ -16,7 +16,37 @@ void ConsoleUIFactory::clear_data() {
 	enemies.clear();
 	flyable_enemies.clear();
 	jumpable_enemies.clear();
+	bombing_flyable_enemies.clear();
+	bombs.clear();
 	moneys.clear();
+}
+
+void ConsoleUIFactory::create_bomb(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleBomb* bomb = new ConsoleBomb(top_left, width, height);
+	bombs.push_back(bomb);
+	game->add_map_movable(bomb);
+	game->add_movable(bomb);
+	game->add_collisionable(bomb);
+	game_map->add_obj(bomb);
+}
+
+void ConsoleUIFactory::create_bombing_flyable_enemy(
+	const Coord& top_left, 
+	const int width, const int height,
+	const int right_bound, const int amplitude,
+	const int bomb_period
+) {
+	ConsoleBombingFlyableEnemy* enemy = new ConsoleBombingFlyableEnemy(
+		top_left, width, height, right_bound, amplitude, bomb_period, this
+	);
+	bombing_flyable_enemies.push_back(enemy);
+	game->add_map_movable(enemy);
+	game->add_movable(enemy);
+	game->add_collisionable(enemy);
+	game->add_bombing(enemy);
+	game_map->add_obj(enemy);
 }
 
 void ConsoleUIFactory::create_box(
@@ -137,4 +167,24 @@ biv::GameMap* ConsoleUIFactory::get_game_map(const int height, const int width) 
 
 biv::Mario* ConsoleUIFactory::get_mario() {
 	return mario;
+}
+
+// Бомба исчезает, если взорвалась о препятствие, была сбита Марио
+// или упала в море.
+void ConsoleUIFactory::remove_exploded_bombs() {
+	for (int i = 0; i < bombs.size(); i++) {
+		ConsoleBomb* bomb = bombs[i];
+		if (bomb->is_active() && !game_map->is_below_map(bomb->get_top())) {
+			continue;
+		}
+		game->remove_collisionable(bomb);
+		game->remove_map_movable(bomb);
+		game->remove_movable(bomb);
+		game_map->remove_obj(bomb);
+		delete bomb;
+		
+		bombs[i] = bombs.back();
+		bombs.pop_back();
+		i--;
+	}
 }

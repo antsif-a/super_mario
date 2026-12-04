@@ -38,6 +38,8 @@ void ThirdLevel::init_data() {
 	ui_factory->create_ship({140, 25}, 20, 2);
 	ui_factory->create_full_box({148, 16}, 5, 3);
 	ui_factory->create_enemy({150, 5}, 3, 2);
+	// Над кораблём летает бомбардировщик: сбрасывает бомбу раз в 40 кадров.
+	ui_factory->create_bombing_flyable_enemy({140, 6}, 3, 2, 158, 1, 40);
 	
 	// Две платформы подряд: низкая и высокая, между ними летают враги.
 	ui_factory->create_moving_platform({160, 25}, 8, 2, 180);
